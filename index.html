@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adithya &amp; Sanjana — Wedding Invite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F1E6D3;--muted:#CBB98F;--cream:#FCFAF7;--rose:#C7A79C;--rose-dark:#A9836F;--bg:#15271E;--line:#2A4337}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+::selection{background:var(--rose);color:#fff}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s ease}
+#loader.hide{opacity:0;visibility:hidden}
+#loader span{font-family:'Playfair Display',serif;font-weight:600;font-size:40px;letter-spacing:4px;color:#E3C68C;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* scroll progress */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#E3C68C,#C9A567);z-index:60;transition:width .1s linear}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:580px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;animation:kenburns 18s ease-in-out infinite alternate;filter:brightness(.8)}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1.5%)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.78) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;color:#F4DFA0;padding:0 16px 84px;display:flex;flex-direction:column;align-items:center;gap:10px;text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 4px rgba(0,0,0,.85)}
+.eyebrow{letter-spacing:6px;font-size:12px;font-weight:500;opacity:0;animation:fadeUp 1s ease forwards .3s;color:#F4DFA0}
+.hero-names{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(30px,9vw,80px);line-height:1.15;letter-spacing:0;white-space:nowrap;opacity:0;animation:fadeUp 1.1s ease forwards .55s;color:#F4DFA0}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(17px,2.6vw,22px);letter-spacing:1px;opacity:0;animation:fadeUp 1s ease forwards .9s;color:#F4DFA0}
+.hero-date{margin-top:12px;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(18px,3vw,28px);letter-spacing:6px;opacity:0;animation:fadeUp 1s ease forwards 1.15s;color:#F4DFA0}
+.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2;width:22px;height:36px;border:2px solid rgba(227,198,140,.85);border-radius:14px;opacity:0;animation:fadeUp .8s ease forwards 1.6s}
+.scroll-cue::before{content:'';position:absolute;top:6px;left:50%;width:4px;height:8px;background:#E3C68C;border-radius:2px;transform:translateX(-50%);animation:scrollDot 1.6s ease-in-out infinite}
+@media (max-width:360px){.hero-names{font-size:clamp(24px,8.2vw,80px)}.hero-content{padding-left:10px;padding-right:10px}}
+@keyframes scrollDot{0%{top:6px;opacity:1}70%{opacity:0}100%{top:18px;opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+section{padding:96px 20px;position:relative}
+
+/* save-the-date living panel */
+.std-panel{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
+.std-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:kenburns2 20s ease-in-out infinite alternate;filter:brightness(1.08)}
+@keyframes kenburns2{from{transform:scale(1.08) translate(1%,0)}to{transform:scale(1) translate(-1%,1%)}}
+.std-panel::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:1}
+.std-sparkle{position:absolute;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none;animation:sparkle 6s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:1;transform:translateY(-22px) scale(1)}}
+.std-content{position:relative;z-index:2;text-align:center;color:#E3C68C;max-width:620px;padding:60px 24px;text-shadow:0 2px 18px rgba(0,0,0,.75),0 1px 4px rgba(0,0,0,.8)}
+.std-content .kicker{color:#E3C68C;font-weight:700}
+.std-content .headline{color:#E3C68C}
+.std-content .lead{font-weight:500}
+
+/* celebrations timeline, inside the save-the-date panel */
+.cel-grid{display:flex;align-items:stretch;gap:0;margin-top:44px;text-align:center}
+.cel-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 14px;min-width:0}
+.cel-divider{width:1px;align-self:stretch;margin:4px 2px;background:rgba(255,255,255,.4)}
+.cel-date{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(32px,8vw,44px);line-height:1}
+.cel-date span{display:block;font-family:'DM Sans',sans-serif;font-weight:500;font-size:10px;letter-spacing:2.5px;margin-top:6px}
+.cel-day{font-size:10px;letter-spacing:2px;opacity:.85;margin-top:-4px}
+.cel-title{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(19px,4.5vw,25px);margin-top:6px}
+.cel-time{font-size:12px;opacity:.9}
+.cel-sep{width:70%;height:1px;background:rgba(255,255,255,.25);margin:14px 0}
+.cel-all-btn{margin-top:40px;background:none;border:1px solid rgba(227,198,140,.7);color:#E3C68C;padding:13px 30px;border-radius:28px;font:inherit;font-size:12px;letter-spacing:2px;cursor:pointer;transition:background .25s,color .25s}
+.cel-all-btn:hover,.cel-all-btn:focus-visible{background:#fff;color:var(--rose-dark);outline:none}
+.wrap{max-width:1040px;margin:0 auto}
+.kicker{text-align:center;letter-spacing:4px;font-size:13px;color:var(--muted);font-weight:600}
+.headline{text-align:center;font-family:'Pinyon Script',cursive;color:var(--rose-dark);font-size:clamp(46px,7vw,76px);line-height:1.1;margin:8px 0 26px}
+.lead{text-align:center;max-width:580px;margin:0 auto;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.6;color:#52473f}
+
+/* countdown */
+.countdown-card{background:linear-gradient(160deg,#FBF3E3 0%,#F1E3C6 100%);border-radius:28px;padding:52px 26px;box-shadow:0 30px 64px rgba(0,0,0,.45),0 0 0 1px rgba(227,198,140,.3);max-width:740px;margin:0 auto;text-align:center;position:relative;overflow:hidden}
+.countdown-card::before{content:'';position:absolute;top:-60%;left:50%;width:160%;padding-top:160%;transform:translateX(-50%);background:radial-gradient(circle,rgba(35,77,61,.06) 0%,transparent 60%);pointer-events:none}
+.countdown-card .kicker{color:#234D3D;position:relative}
+.countdown-ornament{width:40px;height:1px;background:rgba(35,77,61,.45);margin:14px auto 0}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;position:relative}
+.countdown-grid>div{position:relative;padding:0 8px;min-width:0}
+.countdown-grid>div+div::before{content:'';position:absolute;left:0;top:10%;bottom:10%;width:1px;background:rgba(35,77,61,.25)}
+.cd-num{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(20px,6.5vw,46px);font-variant-numeric:tabular-nums;color:#1F3D32;line-height:1}
+.cd-label{margin-top:6px;font-size:clamp(7px,2vw,10px);letter-spacing:clamp(.5px,.6vw,3px);color:#8A7A52;white-space:nowrap}
+.cd-done{margin-top:24px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#234D3D;display:none;position:relative}
+
+/* photo panels */
+.panel{position:relative;min-height:72vh;display:flex;align-items:flex-start;justify-content:center;background-size:cover;background-position:center;background-attachment:fixed;padding:90px 24px 80px;overflow:hidden}
+@media (max-width:860px){.panel{background-attachment:scroll}}
+.panel::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.35) 35%,rgba(0,0,0,.6) 100%)}
+.panel-content{position:relative;z-index:1;text-align:center;color:#E3C68C;max-width:640px;text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 4px rgba(0,0,0,.85)}
+.panel .kicker{color:#E3C68C;font-weight:700}
+.panel .headline{color:#E3C68C}
+.panel-value{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(22px,3.6vw,30px);margin-top:6px}
+.panel-divider{width:44px;height:1px;background:rgba(255,255,255,.55);margin:24px auto}
+.btn{display:inline-block;margin-top:120px;padding:14px 32px;border-radius:30px;background:#3B6A58;color:#E3C68C;text-decoration:none;font-size:13px;letter-spacing:2px;font-weight:500;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 24px rgba(27,56,44,.5)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);background:#2E5747;box-shadow:0 14px 30px rgba(27,56,44,.6);outline:none}
+footer{text-align:center;padding:64px 20px 48px;color:#E3C68C;font-size:12px;letter-spacing:2px}
+footer .fsig{display:block;font-family:'Playfair Display',serif;font-weight:600;font-size:28px;color:#E3C68C;letter-spacing:1px;margin-bottom:10px}
+
+@media (max-width:480px){
+  .countdown-card{padding:40px 14px}
+  .countdown-grid{gap:0}
+  .countdown-grid>div{padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true"><span>A &amp; S</span></div>
+
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <img class="hero-bg" src="images/photo1.jpg" alt="Adithya and Sanjana close together by the Palace of Fine Arts">
+  <div class="hero-content">
+    <div class="eyebrow">TOGETHER WITH THEIR FAMILIES</div>
+    <h1 class="hero-names">Adithya &amp; Sanjana</h1>
+    <div class="hero-sub">request the pleasure of your company</div>
+    <div class="hero-date">27 &middot; 28 JANUARY 2027</div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</header>
+
+<section class="std-panel" id="schedule" aria-labelledby="std-title">
+  <img class="std-bg" src="images/photo9.jpg" alt="Adithya and Sanjana on garden steps, smiling at each other">
+  <span class="std-sparkle" style="width:5px;height:5px;left:18%;top:28%;animation-delay:.2s"></span>
+  <span class="std-sparkle" style="width:7px;height:7px;left:72%;top:20%;animation-delay:1.6s"></span>
+  <span class="std-sparkle" style="width:4px;height:4px;left:84%;top:52%;animation-delay:3.1s"></span>
+  <span class="std-sparkle" style="width:6px;height:6px;left:30%;top:60%;animation-delay:2.2s"></span>
+  <span class="std-sparkle" style="width:5px;height:5px;left:55%;top:40%;animation-delay:4s"></span>
+  <div class="std-content reveal">
+    <div class="kicker">SAVE THE DATE</div>
+    <h2 class="headline" id="std-title">Our Celebrations</h2>
+    <p class="lead" style="color:#E3C68C">With the blessings of our families, we joyfully invite you to celebrate the beginning of our forever.</p>
+
+    <div class="cel-grid reveal" style="transition-delay:.15s">
+      <div class="cel-col">
+        <div class="cel-date">27<span>JAN 2027</span></div>
+        <div class="cel-day">WEDNESDAY</div>
+        <div class="cel-title">Varpuje</div>
+      </div>
+      <div class="cel-divider" aria-hidden="true"></div>
+      <div class="cel-col">
+        <div class="cel-date">28<span>JAN 2027</span></div>
+        <div class="cel-day">THURSDAY</div>
+        <div class="cel-title">Muhurtam</div>
+        <div class="cel-time">9:00 AM &ndash; 10:00 AM</div>
+        <div class="cel-sep" aria-hidden="true"></div>
+        <div class="cel-title">Reception</div>
+        <div class="cel-time">7:00 PM onwards</div>
+      </div>
+    </div>
+
+    <button class="cel-all-btn" id="cel-all-btn" type="button">ADD ALL TO CALENDAR</button>
+  </div>
+</section>
+
+<section id="countdown">
+  <div class="countdown-card reveal">
+    <div class="kicker">COUNTDOWN</div>
+    <div class="countdown-ornament"></div>
+    <div class="countdown-grid">
+      <div><div class="cd-num" id="cd-d">00</div><div class="cd-label">DAYS</div></div>
+      <div><div class="cd-num" id="cd-h">00</div><div class="cd-label">HOURS</div></div>
+      <div><div class="cd-num" id="cd-m">00</div><div class="cd-label">MINUTES</div></div>
+      <div><div class="cd-num" id="cd-s">00</div><div class="cd-label">SECONDS</div></div>
+    </div>
+    <p class="cd-done" id="cd-done">The celebrations have begun!</p>
+  </div>
+</section>
+
+<section class="panel" id="venue" style="background-image:url('images/photo11.jpg')" aria-labelledby="venue-title">
+  <div class="panel-content reveal" style="display:flex;flex-direction:column;align-items:center">
+    <div class="kicker">VENUE</div>
+    <h2 class="headline" id="venue-title" style="font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(32px,5vw,48px);letter-spacing:1px;line-height:1.2">Poornima Conventional Centre</h2>
+    <div class="panel-value" style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;max-width:440px;line-height:1.5">31st Cross Road, 27/1, 16th Main Rd, 4th T Block East, Jayanagar, Bengaluru, Karnataka 560011, India</div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=31st+Cross+Road%2C+27%2F1%2C+16th+Main+Rd%2C+4th+T+Block+East%2C+Jayanagar%2C+Bengaluru%2C+Karnataka+560011%2C+India" target="_blank" rel="noopener">GET DIRECTIONS</a>
+  </div>
+</section>
+
+<footer class="reveal">
+  <span class="fsig">Adithya &amp; Sanjana</span>
+  WITH LOVE &amp; GRATITUDE
+</footer>
+
+<script>
+// loader
+window.addEventListener('load', function () {
+  setTimeout(function () { document.getElementById('loader').classList.add('hide'); }, 450);
+});
+
+// reveal on scroll
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+// scroll progress bar
+var progress = document.getElementById('scroll-progress');
+function updateProgress() {
+  var h = document.documentElement;
+  var scrolled = h.scrollTop || document.body.scrollTop;
+  var max = (h.scrollHeight || document.body.scrollHeight) - h.clientHeight;
+  progress.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+updateProgress();
+
+// add all three events to calendar as one file
+(function () {
+  var btn = document.getElementById('cel-all-btn');
+  if (!btn) return;
+  var ICS = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Adithya and Sanjana//Wedding//EN',
+    'BEGIN:VEVENT', 'UID:varpuje@adithya-sanjana-wedding', 'DTSTAMP:20261128T000000Z',
+    'DTSTART;VALUE=DATE:20270127', 'DTEND;VALUE=DATE:20270128',
+    'SUMMARY:Varpuje - Adithya & Sanjana', 'LOCATION:Poornima Conventional Centre\\, Jayanagar', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:muhurtam@adithya-sanjana-wedding', 'DTSTAMP:20261128T000000Z',
+    'DTSTART:20270128T033000Z', 'DTEND:20270128T043000Z',
+    'SUMMARY:Muhurtam - Adithya & Sanjana', 'LOCATION:Poornima Conventional Centre\\, Jayanagar', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:reception@adithya-sanjana-wedding', 'DTSTAMP:20261128T000000Z',
+    'DTSTART:20270128T133000Z', 'DTEND:20270128T163000Z',
+    'SUMMARY:Reception - Adithya & Sanjana', 'LOCATION:Poornima Conventional Centre\\, Jayanagar', 'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  var downloadsCap = null;
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then(function (d) { downloadsCap = d; }).catch(function () {});
+  }
+
+  btn.addEventListener('click', function () {
+    if (downloadsCap && typeof downloadsCap.save === 'function') {
+      downloadsCap.save({ filename: 'adithya-sanjana-wedding.ics', data: ICS }).catch(function () {
+        window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Adithya+%26+Sanjana+Wedding&dates=20270127/20270129&location=Poornima+Conventional+Centre%2C+Jayanagar&details=Varpuje+27+Jan%2C+Muhurtam+%26+Reception+28+Jan', '_blank', 'noopener');
+      });
+    } else {
+      window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=Adithya+%26+Sanjana+Wedding&dates=20270127/20270129&location=Poornima+Conventional+Centre%2C+Jayanagar&details=Varpuje+27+Jan%2C+Muhurtam+%26+Reception+28+Jan', '_blank', 'noopener');
+    }
+  });
+})();
+
+// countdown to Muhurtam (28 Jan 2027, 9:00 AM IST)
+var target = new Date('2027-01-28T09:00:00+05:30').getTime();
+function tick() {
+  var diff = target - Date.now();
+  if (diff <= 0) {
+    document.getElementById('cd-done').style.display = 'block';
+    ['cd-d','cd-h','cd-m','cd-s'].forEach(function (id) { document.getElementById(id).textContent = '00'; });
+    return;
+  }
+  var d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000),
+      m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+}
+tick();
+setInterval(tick, 1000);
+
+</script>
+</body>
+</html>
